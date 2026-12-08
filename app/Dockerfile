@@ -1,10 +1,11 @@
 FROM node:22-alpine AS runtime
 
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-WORKDIR /app
+RUN apk upgrade --no-cache \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
+  && addgroup -S appgroup && adduser -S appuser -G appgroup
 
-COPY package.json ./
-COPY server.js ./
+WORKDIR /app
+COPY package.json server.js ./
 
 USER appuser
 EXPOSE 3000
